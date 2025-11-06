@@ -1,0 +1,532 @@
+/* עיצוב מודרני ויפה לקומפוננטת מציאת חניה קרובה */
+
+.nearest-parking-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 20px;
+  direction: rtl;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.nearest-parking-card {
+  max-width: 600px;
+  margin: 0 auto;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+  padding: 30px;
+  animation: slideUp 0.6s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* כותרת */
+.header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #2d3748;
+  margin: 0 0 10px 0;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.subtitle {
+  font-size: 1.1rem;
+  color: #666;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* סטטוס חיבור */
+.connection-status {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+  padding: 15px;
+  background: #f7fafc;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+}
+xxxxxxxxxction-test-btn {
+  background: #4299e1;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.connection-test-btn:hover {
+  background: #3182ce;
+  transform: translateY(-1px);
+}
+
+.connection-indicator {
+  padding: 8px 12px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.connection-indicator.connected {
+  background: #c6f6d5;
+  color: #22543d;
+}
+
+.connection-indicator.disconnected {
+  background: #fed7d7;
+  color: #742a2a;
+}
+
+/* טופס חיפוש */
+.search-form {
+  margin-bottom: 25px;
+}
+
+.input-group {
+  margin-bottom: 20px;
+}
+
+.input-label {
+  display: block;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #2d3748;
+  margin-bottom: 8px;
+}
+
+.address-input {
+  width: 100%;
+  padding: 15px 18px;
+  font-size: 1.1rem;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  transition: all 0.2s ease;
+  background: white;
+  box-sizing: border-box;
+}
+
+.address-input:focus {
+  outline: none;
+  border-color: #4299e1;
+  box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.1);
+}
+
+.address-input:disabled {
+  background: #f7fafc;
+  cursor: not-allowed;
+}
+
+/* כפתורים */
+.button-group {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.search-btn {
+  background: linear-gradient(135deg, #4299e1, #667eea);
+  color: white;
+  border: none;
+  padding: 15px 25px;
+  border-radius: 12px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  justify-content: center;
+  min-width: 150px;
+}
+
+.search-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(66, 153, 225, 0.3);
+}
+
+.search-btn:disabled {
+  background: #a0aec0;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.clear-btn {
+  background: #718096;
+  color: white;
+  border: none;
+  padding: 15px 20px;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.clear-btn:hover {
+  background: #4a5568;
+  transform: translateY(-1px);
+}
+
+/* אנימציית טעינה */
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid transparent;
+  border-top: 2px solid white;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* הודעות שגיאה */
+.error-message {
+  background: #fed7d7;
+  color: #742a2a;
+  padding: 15px 18px;
+  border-radius: 12px;
+  border: 1px solid #feb2b2;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+.error-icon {
+  font-size: 1.2rem;
+}
+
+/* כרטיס תוצאות מעודכן */
+.result-card {
+  background: linear-gradient(135deg, #f0fff4, #e6fffa);
+  border: 2px solid #68d391;
+  border-radius: 16px;
+  padding: 25px;
+  animation: slideIn 0.5s ease-out;
+}
+
+.result-header {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.result-header h3 {
+  font-size: 1.6rem;
+  color: #22543d;
+  margin: 0 0 8px 0;
+  font-weight: 700;
+}
+
+.result-subtitle {
+  font-size: 1rem;
+  color: #2d5537;
+  margin: 0;
+  font-weight: 500;
+}
+
+/* מבנה פרטי החניה */
+.parking-details {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.section {
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 12px;
+  padding: 18px;
+  border: 1px solid rgba(104, 211, 145, 0.3);
+}
+
+.section-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #1a365d;
+  margin: 0 0 15px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.detail-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  background: rgba(247, 250, 252, 0.8);
+  border-radius: 8px;
+  border: 1px solid rgba(226, 232, 240, 0.5);
+}
+
+.detail-item.full-width {
+  grid-column: 1 / -1;
+}
+
+.detail-item.highlight {
+  background: linear-gradient(135deg, #ebf8ff, #bee3f8);
+  border-color: #3182ce;
+  font-weight: 600;
+}
+
+.detail-icon {
+  font-size: 1.1rem;
+  min-width: 20px;
+}
+
+.detail-label {
+  font-weight: 600;
+  color: #2d3748;
+  font-size: 0.95rem;
+  min-width: 100px;
+}
+
+.detail-value {
+  font-weight: 500;
+  color: #4a5568;
+  flex: 1;
+  text-align: left;
+}
+
+.detail-value.coordinate {
+  font-family: 'Courier New', monospace;
+  font-size: 0.9rem;
+  color: #4a5568;
+}
+
+.detail-value.distance {
+  color: #1a365d;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.detail-value.time {
+  color: #1a365d;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.detail-value.price {
+  color: #22543d;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.detail-value.description {
+  font-style: italic;
+  line-height: 1.4;
+}
+
+/* סטטוס זמינות */
+.availability-status {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.status-indicator {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 15px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.status-indicator.available {
+  background: linear-gradient(135deg, #c6f6d5, #9ae6b4);
+  color: #22543d;
+  border: 2px solid #68d391;
+}
+
+.status-indicator.unavailable {
+  background: linear-gradient(135deg, #fed7d7, #feb2b2);
+  color: #742a2a;
+  border: 2px solid #fc8181;
+}
+
+.status-icon {
+  font-size: 1.2rem;
+}
+
+.status-text {
+  font-weight: 700;
+}
+
+/* כפתורי פעולה מעודכנים */
+.action-buttons-enhanced {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.action-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border: none;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-height: 48px;
+}
+
+.action-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+.action-btn.primary {
+  background: linear-gradient(135deg, #4299e1, #3182ce);
+  color: white;
+}
+
+.action-btn.secondary {
+  background: linear-gradient(135deg, #a0aec0, #718096);
+  color: white;
+}
+
+.action-btn.success {
+  background: linear-gradient(135deg, #48bb78, #38a169);
+  color: white;
+}
+
+.action-btn.info {
+  background: linear-gradient(135deg, #ed8936, #dd6b20);
+  color: white;
+}
+
+.btn-icon {
+  font-size: 1.1rem;
+}
+
+.btn-text {
+  font-weight: 600;
+}
+
+/* רספונסיביות */
+@media (max-width: 768px) {
+  .nearest-parking-container {
+    padding: 10px;
+  }
+
+  .nearest-parking-card {
+    padding: 20px;
+  }
+
+  .title {
+    font-size: 2rem;
+  }
+
+  .subtitle {
+    font-size: 1rem;
+  }
+
+  .connection-status {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .button-group {
+    flex-direction: column;
+  }
+
+  .search-btn, .clear-btn {
+    min-width: auto;
+  }
+
+  .action-buttons-enhanced {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-item {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 5px;
+    text-align: right;
+  }
+
+  .detail-label {
+    min-width: auto;
+    margin-bottom: 5px;
+  }
+
+  .detail-value {
+    text-align: right;
+  }
+
+  .section-title {
+    font-size: 1.1rem;
+  }
+
+  .result-header h3 {
+    font-size: 1.4rem;
+  }
+
+  .status-indicator {
+    text-align: center;
+  }
+}
+
+@media (min-width: 769px) {
+  .detail-grid {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  }
+  
+  .action-buttons-enhanced {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .detail-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .action-buttons-enhanced {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
