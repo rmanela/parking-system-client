@@ -1,15 +1,15 @@
 import { initializeApp } from 'firebase/app';
 import { getAuth, GoogleAuthProvider } from 'firebase/auth';
 
-// TODO: החלף את הערכים האלה בפרטים האמיתיים מ-Firebase Console
-// https://console.firebase.google.com/ -> Project Settings -> General -> Your apps
+// Firebase Configuration
 const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_PROJECT_ID.appspot.com",
-  messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-  appId: "YOUR_APP_ID"
+  apiKey: "AIzaSyDuYP7Sppfx_D7FKgJuecN6AsraT-IW6aU",
+  authDomain: "easypark-76405.firebaseapp.com",
+  projectId: "easypark-76405",
+  storageBucket: "easypark-76405.firebasestorage.app",
+  messagingSenderId: "974354022621",
+  appId: "1:974354022621:web:bea285e3bd96c77bcf1b34",
+  measurementId: "G-JGV6SBKGFV"
 };
 
 // Initialize Firebase
