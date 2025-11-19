@@ -11,7 +11,11 @@ interface NearestParkingState {
   isServerConnected: boolean | null;
 }
 
-const NearestParking: React.FC = () => {
+interface NearestParkingProps {
+  onParkingFound?: (id: string) => void;
+}
+
+const NearestParking: React.FC<NearestParkingProps> = ({ onParkingFound }) => {
   const [state, setState] = useState<NearestParkingState>({
     address: '',
     isLoading: false,
@@ -19,6 +23,87 @@ const NearestParking: React.FC = () => {
     result: null,
     isServerConnected: null
   });
+
+  // פונקציה לקבלת מיקום נוכחי מה-GPS
+  const getCurrentLocation = () => {
+    setState(prev => ({ ...prev, isLoading: true, error: null }));
+
+    if (!navigator.geolocation) {
+      setState(prev => ({ 
+        ...prev, 
+        isLoading: false,
+        error: 'הדפדפן שלך לא תומך בזיהוי מיקום' 
+      }));
+      return;
+    }
+
+    navigator.geolocation.getCurrentPosition(
+      async (position) => {
+        const { latitude, longitude } = position.coords;
+        try {
+          // המרת קואורדינטות לכתובת באמצעות OpenStreetMap Nominatim
+          const response = await fetch(
+            `https://nominatim.openstreetmap.org/reverse?lat=${latitude}&lon=${longitude}&format=json&accept-language=he`
+          );
+          const data = await response.json();
+          if (data && data.display_name) {
+            const address = data.display_name;
+            setState(prev => ({ 
+              ...prev, 
+              address: address,
+              isLoading: false 
+            }));
+            // חיפוש אוטומטי של חניה
+            const result = await findNearestParking({ address });
+            setState(prev => ({ 
+              ...prev, 
+              result: result,
+              error: null 
+            }));
+          } else {
+            setState(prev => ({ 
+              ...prev, 
+              isLoading: false,
+              error: 'לא הצלחנו לזהות את הכתובת שלך' 
+            }));
+          }
+        } catch (error) {
+          console.error('שגיאה בהמרת מיקום:', error);
+          setState(prev => ({ 
+            ...prev, 
+            isLoading: false,
+            error: 'שגיאה בהמרת המיקום לכתובת' 
+          }));
+        }
+      },
+      (error) => {
+        let errorMessage = 'לא הצלחנו לזהות את המיקום שלך';
+        
+        switch(error.code) {
+          case error.PERMISSION_DENIED:
+            errorMessage = 'עליך לאפשר גישה למיקום בהגדרות הדפדפן';
+            break;
+          case error.POSITION_UNAVAILABLE:
+            errorMessage = 'המיקום לא זמין כרגע';
+            break;
+          case error.TIMEOUT:
+            errorMessage = 'זיהוי המיקום לקח יותר מדי זמן';
+            break;
+        }
+        
+        setState(prev => ({ 
+          ...prev, 
+          isLoading: false,
+          error: errorMessage 
+        }));
+      },
+      {
+        enableHighAccuracy: true,
+        timeout: 10000,
+        maximumAge: 0
+      }
+    );
+  };
 
   // פונקציה לבדיקת זמינות חניה - פשוט true/false
   const getParkingAvailability = (parkingData: any): boolean => {
@@ -157,6 +242,10 @@ const NearestParking: React.FC = () => {
         result: result,
         error: null 
       }));
+      // אם נמצא id של חניה קרובה, נעדכן את ההורה
+      if (result && result.data && result.data.nearest && result.data.nearest.id && onParkingFound) {
+        onParkingFound(result.data.nearest.id);
+      }
     } catch (error: any) {
       setState(prev => ({ 
         ...prev, 
@@ -215,15 +304,25 @@ const NearestParking: React.FC = () => {
             <label htmlFor="address" className="input-label">
               📍 כתובת
             </label>
-            <input
-              id="address"
-              type="text"
-              value={state.address}
-              onChange={handleAddressChange}
-              placeholder="לדוגמה: דיזנגוף 1, תל אביב"
-              className="address-input"
-              disabled={state.isLoading}
-            />
+            <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+              <input
+                id="address"
+                onChange={handleAddressChange}
+                placeholder="לדוגמה: דיזנגוף 1, תל אביב"
+                className="address-input"
+                disabled={state.isLoading}
+                style={{ flex: 1 }}
+              />
+              <button
+                type="button"
+                onClick={getCurrentLocation}
+                disabled={state.isLoading}
+                className="location-btn"
+                title="מצא את המיקום שלי"
+              >
+                📍 המיקום שלי
+              </button>
+            </div>
           </div>
 
           <div className="button-group">
@@ -275,13 +374,7 @@ const NearestParking: React.FC = () => {
             {state.result.data?.nearest ? (
               <div className="parking-details">
                 
-                {/* דיבוג - נראה כל מה שמגיע מהשרת */}
-                <div style={{ background: '#e6f3ff', padding: '12px', margin: '12px 0', borderRadius: '8px', fontSize: '12px' }}>
-                  <strong>🔍 נתונים מהשרת:</strong><br/>
-                  <pre style={{ background: 'white', padding: '8px', borderRadius: '4px', overflow: 'auto', maxHeight: '200px' }}>
-                    {JSON.stringify(state.result.data.nearest, null, 2)}
-                  </pre>
-                </div>
+
 
                 {/* מידע בסיסי */}
                 <div className="section basic-info">
@@ -309,23 +402,7 @@ const NearestParking: React.FC = () => {
                   </div>
                 </div>
 
-                {/* זמינות */}
-                <div className="section availability">
-                  <h4 className="section-title">✅ זמינות</h4>
-                  <div className="availability-status">
-                    {getParkingAvailability(state.result.data.nearest) ? (
-                      <div className="status-indicator available">
-                        <span className="status-icon">🟢</span>
-                        <span className="status-text">יש מקומות פנויים!</span>
-                      </div>
-                    ) : (
-                      <div className="status-indicator unavailable">
-                        <span className="status-icon">🔴</span>
-                        <span className="status-text">אין מקומות פנויים</span>
-                      </div>
-                    )}
-                  </div>
-                </div>
+
 
                 {/* מרחק וזמן */}
                 <div className="section distance-time">
@@ -363,28 +440,7 @@ const NearestParking: React.FC = () => {
                   </div>
                 </div>
 
-                {/* כפתורי פעולה */}
-                <div className="action-buttons-enhanced">
-                  <button className="action-btn primary">
-                    <span className="btn-icon">🧭</span>
-                    <span className="btn-text">נווט לחניה</span>
-                  </button>
-                  
-                  <button className="action-btn secondary">
-                    <span className="btn-icon">📞</span>
-                    <span className="btn-text">פרטי קשר</span>
-                  </button>
-                  
-                  <button className="action-btn success">
-                    <span className="btn-icon">🔒</span>
-                    <span className="btn-text">הזמן מקום</span>
-                  </button>
-                  
-                  <button className="action-btn info">
-                    <span className="btn-icon">💾</span>
-                    <span className="btn-text">שמור למועדפים</span>
-                  </button>
-                </div>
+
               </div>
             ) : (
               <div className="error-message">

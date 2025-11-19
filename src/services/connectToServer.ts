@@ -140,7 +140,7 @@ async function makeRequest<T>(
       }
     }
     
-    if (endpoint === '/nearest-parking' && result.data?.nearest) {
+    if (endpoint === '/api/nearest-parking' && result.data?.nearest) {
       console.log('פרטי זמינות מהשרת:', {
         מקומות_פנויים: result.data.nearest.מקומות_פנויים,
         סוג: typeof result.data.nearest.מקומות_פנויים,
@@ -178,7 +178,7 @@ export async function findNearestParking(request: FindNearestRequest): Promise<N
   console.log('שולח בקשה למציאת חניה קרובה:', request);
   
   const result = await makeRequest<NearestParkingResult>(
-    '/nearest-parking',
+    '/api/nearest-parking',
     'POST',
     request
   );
@@ -192,7 +192,7 @@ export async function addParking(request: AddParkingRequest): Promise<AddParking
   console.log('שולח בקשה להוספת חניה:', request);
   
   const result = await makeRequest<AddParkingResult>(
-    '/add-parking',
+    '/api/add-parking',
     'POST',
     request
   );

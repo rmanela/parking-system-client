@@ -1,38 +1,122 @@
+
+body {
+  background: #f6f8fb;
+  font-family: 'Segoe UI', 'Heebo', 'Rubik', Arial, sans-serif;
+  color: #222;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+}
+
 .App {
   text-align: center;
-}
-
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
   min-height: 100vh;
+  background: #f6f8fb;
+}
+
+
+/* קופסאות כלליות */
+.card {
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.08), 0 1.5px 4px rgba(0,0,0,0.04);
+  padding: 32px 24px;
+  margin: 24px auto;
+  max-width: 600px;
+  width: 100%;
+}
+
+
+/* כפתורים כלליים */
+button, .btn {
+  background: #ffb300;
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 28px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(255,179,0,0.10);
+  transition: background 0.2s, box-shadow 0.2s, transform 0.1s;
+}
+button:hover, .btn:hover {
+  background: #ffa000;
+  box-shadow: 0 4px 16px rgba(255,179,0,0.18);
+  transform: translateY(-2px);
+}
+
+/* כותרות */
+h1, h2, h3, h4, h5 {
+  font-family: inherit;
+  font-weight: 700;
+  color: #7c6518;
+  margin-top: 0;
+}
+
+/* שדות טופס */
+input, select, textarea {
+  border: 1.5px solid #e0e0e0;
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 1rem;
+  background: #fafbfc;
+  margin-bottom: 12px;
+  transition: border 0.2s;
+}
+input:focus, select:focus, textarea:focus {
+  border: 1.5px solid #ffb300;
+  outline: none;
+}
+
+/* קישורים */
+a {
+  color: #ffb300;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+a:hover {
+  color: #7c6518;
+}
+
+
+/* צללים עדינים */
+.shadow {
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+}
+
+
+/* ניווט תחתון */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100vw;
+  background: #fff;
+  box-shadow: 0 -2px 12px rgba(0,0,0,0.07);
   display: flex;
-  flex-direction: column;
+  justify-content: space-around;
   align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  padding: 8px 0;
+  z-index: 100;
 }
 
-.App-link {
-  color: #61dafb;
+/* אייקונים */
+.icon {
+  width: 24px;
+  height: 24px;
+  vertical-align: middle;
+  margin-left: 6px;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+
+/* אנימציות */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
 }

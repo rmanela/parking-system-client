@@ -1,6 +1,6 @@
 import { auth } from '../firebase/config';
 
-const API_BASE_URL = 'http://localhost:3000/api';
+const API_BASE_URL = '/api';
 
 // Helper function to get the current auth token
 async function getAuthToken(): Promise<string | null> {
@@ -65,6 +65,13 @@ export const userAPI = {
     apiCall<any>('/users', {
       method: 'POST',
       body: JSON.stringify(userData),
+    }),
+
+  // Update credit card
+  updateCreditCard: (data: any) =>
+    apiCall<any>('/users/me/credit-card', {
+      method: 'PUT',
+      body: JSON.stringify(data),
     }),
 };
 
