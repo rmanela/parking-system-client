@@ -33,6 +33,7 @@ function calculateSessionCost(startTime: any, endTime: any, pricePerHour: number
 
 export default function UserArea() {
   // סטייטים
+  const { t } = require('react-i18next').useTranslation();
   const [vehicles, setVehicles] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [showAddModal, setShowAddModal] = useState(false);
@@ -126,7 +127,7 @@ export default function UserArea() {
 
   const handleEndSession = async () => {
     if (!activeSession || (!activeSession.sessionId && !activeSession.id)) {
-      alert('לא נמצאה חניה פעילה');
+      alert(t('noActiveParking'));
       return;
     }
     setSessionLoading(true);
@@ -185,7 +186,7 @@ export default function UserArea() {
     e.preventDefault();
     
     if (!newVehicle.licensePlate || !newVehicle.model) {
-      alert('נא למלא לפחות מספר רכב ודגם');
+      alert(t('fillLicenseAndModel'));
       return;
     }
 
@@ -194,7 +195,7 @@ export default function UserArea() {
       if (response.success) {
         alert('הרכב נוסף בהצלחה! ✅');
         setNewVehicle({ licensePlate: '', manufacturer: '', model: '', color: '' });
-        setShowAddModal(false); // סגירת ה-Modal
+        setShowAddModal(false); 
         loadVehicles();
       }
     } catch (error: any) {
@@ -243,7 +244,7 @@ export default function UserArea() {
           className="add-vehicle-btn"
           onClick={() => setShowAddModal(true)}
         >
-          + רכב חדש
+          {t('addNewCar')}
         </button>
       </div>
 
@@ -252,54 +253,54 @@ export default function UserArea() {
         <div className="modal-overlay" onClick={() => setShowAddModal(false)}>
           <div className="modal-content" onClick={(e) => e.stopPropagation()}>
             <div className="modal-header">
-              <h3>רישום רכב חדש</h3>
+              <h3>{t('newCarTitle')}</h3>
               <button className="close-btn" onClick={() => setShowAddModal(false)}>✕</button>
             </div>
             <form onSubmit={handleAddVehicle}>
               <div className="form-group">
-                <label>מספר רכב *</label>
+                <label>{t('carNumber')} *</label>
                 <input
                   type="text"
-                  placeholder="12-345-67"
+                  placeholder={t('carNumberPlaceholder')}
                   value={newVehicle.licensePlate}
                   onChange={(e) => setNewVehicle({ ...newVehicle, licensePlate: e.target.value })}
                 />
               </div>
               <div className="form-row">
                 <div className="form-group">
-                  <label>יצרן</label>
+                  <label>{t('manufacturer')}</label>
                   <input
                     type="text"
-                    placeholder="Toyota"
+                    placeholder={t('manufacturer')}
                     value={newVehicle.manufacturer}
                     onChange={(e) => setNewVehicle({ ...newVehicle, manufacturer: e.target.value })}
                   />
                 </div>
                 <div className="form-group">
-                  <label>דגם</label>
+                  <label>{t('model')}</label>
                   <input
                     type="text"
-                    placeholder="Corolla"
+                    placeholder={t('model')}
                     value={newVehicle.model}
                     onChange={(e) => setNewVehicle({ ...newVehicle, model: e.target.value })}
                   />
                 </div>
               </div>
               <div className="form-group">
-                <label>צבע</label>
+                <label>{t('color')}</label>
                 <input
                   type="text"
-                  placeholder="White"
+                  placeholder={t('color')}
                   value={newVehicle.color}
                   onChange={(e) => setNewVehicle({ ...newVehicle, color: e.target.value })}
                 />
               </div>
               <div className="modal-actions">
                 <button type="button" className="cancel-btn" onClick={() => setShowAddModal(false)}>
-                  ביטול
+                  {t('cancel')}
                 </button>
                 <button type="submit" className="submit-btn">
-                  רישום רכב
+                  {t('registerCar')}
                 </button>
               </div>
             </form>
@@ -309,9 +310,9 @@ export default function UserArea() {
 
       {/* Vehicles List */}
       <div className="vehicles-list">
-        <h3>בחר רכב</h3>
+        <h3>{t('chooseCar')}</h3>
         {vehicles.length === 0 ? (
-          <p className="no-vehicles">עדיין לא הוספת רכבים</p>
+          <p className="no-vehicles">{t('noCarsAdded')}</p>
         ) : (
           vehicles.map((vehicle) => (
             <div key={vehicle.id} className="vehicle-card">
@@ -322,14 +323,14 @@ export default function UserArea() {
                   {(vehicle.manufacturer || vehicle.model) && (
                     <span>{vehicle.manufacturer} {vehicle.model}</span>
                   )}
-                  {vehicle.color && <span>צבע: {vehicle.color}</span>}
-                  {vehicle.isDefault && <span className="default-badge">ברירת מחדל</span>}
+                  {vehicle.color && <span>{t('color')}: {vehicle.color}</span>}
+                  {vehicle.isDefault && <span className="default-badge">{t('default')}</span>}
                 </div>
               </div>
               <button className="expand-btn">▼</button>
               {/* כפתור התחלת חניה */}
               <button className="start-session-btn" disabled={sessionLoading || !!activeSession} onClick={() => handleStartSession(vehicle.id)}>
-                התחל חניה
+                {t('startParking')}
               </button>
             </div>
           ))
@@ -339,23 +340,23 @@ export default function UserArea() {
       {/* הצגת חניה פעילה וסיום */}
       {activeSession && (
         <div className="active-session">
-          <h3>חניה פעילה</h3>
-          <div>מזהה סשן: {activeSession.sessionId || activeSession.id}</div>
-          <div>התחלה: {
+          <h3>{t('activeParking')}</h3>
+          <div>{t('sessionId')}: {activeSession.sessionId || activeSession.id}</div>
+          <div>{t('startTime')}: {
             typeof activeSession.startTime === 'object' && activeSession.startTime._seconds
               ? new Date(activeSession.startTime._seconds * 1000).toLocaleString()
               : (typeof activeSession.startTime === 'string' ? new Date(activeSession.startTime).toLocaleString() : activeSession.startTime)
           }</div>
-          <div>מחיר לשעה: ₪{activeSession.pricePerHour}</div>
+          <div>{t('pricePerHour')}: ₪{activeSession.pricePerHour}</div>
           {(() => {
             const { durationMinutes, totalCost } = calculateSessionCost(activeSession.startTime, null, activeSession.pricePerHour);
             return <>
-              <div>משך החניה: {durationMinutes} דקות</div>
-              <div>סה"כ לתשלום (עד כה): ₪{totalCost}</div>
+              <div>{t('parkingDuration')}: {durationMinutes} {t('minutes')}</div>
+              <div>{t('totalToPay')}: ₪{totalCost}</div>
             </>;
           })()}
           <button className="end-session-btn" disabled={sessionLoading} onClick={handleEndSession}>
-            סיים חניה
+            {t('endParking')}
           </button>
         </div>
       )}

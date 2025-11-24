@@ -6,6 +6,7 @@ import { validateCreditCard } from '../utils/validateCreditCard';
 import { userAPI, sessionsAPI } from '../services/api';
 
 export default function PersonalArea() {
+    const { t } = require('react-i18next').useTranslation();
   // סטייטים לכל אזור
   const [user, setUser] = useState<any>(null);
   const [creditCard, setCreditCard] = useState<any>(null);
@@ -55,17 +56,17 @@ export default function PersonalArea() {
 
   return (
     <div className="personal-area">
-      <button onClick={printToken} style={{marginBottom: 10}}>הדפס טוקן ל-console</button>
-      <h2>האזור האישי שלי</h2>
+      <button onClick={printToken} style={{marginBottom: 10}}>{t('printToken')}</button>
+      <h2>{t('personalAreaTitle')}</h2>
       <div className="tabs">
-        <button onClick={() => setTab('profile')} className={tab==='profile' ? 'active' : ''}>פרטים אישיים</button>
-        <button onClick={() => setTab('credit')} className={tab==='credit' ? 'active' : ''}>פרטי אשראי</button>
-        <button onClick={() => setTab('history')} className={tab==='history' ? 'active' : ''}>היסטוריית חניות</button>
+        <button onClick={() => setTab('profile')} className={tab==='profile' ? 'active' : ''}>{t('personalDetails')}</button>
+        <button onClick={() => setTab('credit')} className={tab==='credit' ? 'active' : ''}>{t('creditDetails')}</button>
+        <button onClick={() => setTab('history')} className={tab==='history' ? 'active' : ''}>{t('parkingHistory')}</button>
       </div>
       <div className="tab-content">
         {tab === 'profile' && (
           <div>
-            <h3>פרטים אישיים</h3>
+            <h3>{t('personalDetails')}</h3>
             {editMode ? (
               <form onSubmit={async (e) => {
                 e.preventDefault();
@@ -82,40 +83,40 @@ export default function PersonalArea() {
                 }
               }}>
                 <div className="form-group">
-                  <label>שם</label>
+                  <label>{t('fullName')}</label>
                   <input type="text" value={editUser.name || ''} onChange={e => setEditUser({ ...editUser, name: e.target.value })} />
                 </div>
                 <div className="form-group">
-                  <label>אימייל</label>
+                  <label>{t('emailLabel')}</label>
                   <input type="email" value={editUser.email || ''} onChange={e => setEditUser({ ...editUser, email: e.target.value })} />
                 </div>
                 <div className="form-group">
-                  <label>טלפון</label>
+                  <label>{t('mobilePhone')}</label>
                   <input type="text" value={editUser.phone || ''} onChange={e => setEditUser({ ...editUser, phone: e.target.value })} />
                 </div>
                 {saveError && <div style={{ color: 'red', margin: '8px 0' }}>{saveError}</div>}
-                <button type="submit" disabled={saveLoading}>{saveLoading ? 'שומר...' : 'שמור'}</button>
-                <button type="button" onClick={() => { setEditMode(false); setEditUser(user); }} style={{ marginRight: 8 }}>ביטול</button>
+                <button type="submit" disabled={saveLoading}>{saveLoading ? t('loading') : t('save')}</button>
+                <button type="button" onClick={() => { setEditMode(false); setEditUser(user); }} style={{ marginRight: 8 }}>{t('cancel')}</button>
               </form>
             ) : (
               <>
-                <p>שם: {user?.name || user?.displayName || '—'}</p>
-                <p>אימייל: {user?.email || '—'}</p>
-                <p>טלפון: {user?.phone || '—'}</p>
-                <button onClick={() => setEditMode(true)}>ערוך פרטים</button>
+                <p>{t('fullName')}: {user?.name || user?.displayName || '—'}</p>
+                <p>{t('emailLabel')}: {user?.email || '—'}</p>
+                <p>{t('mobilePhone')}: {user?.phone || '—'}</p>
+                <button onClick={() => setEditMode(true)}>{t('editDetails')}</button>
               </>
             )}
           </div>
         )}
         {tab === 'credit' && (
           <div>
-            <h3>פרטי אשראי</h3>
-            <p>מספר כרטיס: {creditCard?.last4 ? '**** **** **** ' + creditCard.last4 : 'לא הוזן'}</p>
-            <button onClick={() => setShowCreditModal(true)}>הוסף / ערוך כרטיס</button>
+            <h3>{t('creditDetails')}</h3>
+            <p>{t('cardNumber')}: {creditCard?.last4 ? '**** **** **** ' + creditCard.last4 : t('notAvailable')}</p>
+            <button onClick={() => setShowCreditModal(true)}>{t('addOrEditCard')}</button>
             {showCreditModal && (
               <div className="modal-overlay" onClick={() => setShowCreditModal(false)}>
                 <div className="modal-content" onClick={e => e.stopPropagation()}>
-                  <h4>עדכון כרטיס אשראי</h4>
+                  <h4>{t('updateCard')}</h4>
                   {/* ולידציה לשדות כרטיס אשראי */}
                   <form onSubmit={async (e) => {
                     e.preventDefault();
@@ -134,19 +135,19 @@ export default function PersonalArea() {
                       setCreditLoading(false);
                     }
                   }}>
-                    <input type="text" placeholder="מספר כרטיס" value={creditForm.cardNumber} onChange={e => setCreditForm(f => ({ ...f, cardNumber: e.target.value }))} maxLength={16} required />
+                    <input type="text" placeholder={t('cardNumber')} value={creditForm.cardNumber} onChange={e => setCreditForm(f => ({ ...f, cardNumber: e.target.value }))} maxLength={16} required />
                     {creditErrors.cardNumber && <div style={{color:'red'}}>{creditErrors.cardNumber}</div>}
-                    <input type="text" placeholder="חודש" value={creditForm.expMonth} onChange={e => setCreditForm(f => ({ ...f, expMonth: e.target.value }))} maxLength={2} required />
+                    <input type="text" placeholder={t('month')} value={creditForm.expMonth} onChange={e => setCreditForm(f => ({ ...f, expMonth: e.target.value }))} maxLength={2} required />
                     {creditErrors.expMonth && <div style={{color:'red'}}>{creditErrors.expMonth}</div>}
-                    <input type="text" placeholder="שנה" value={creditForm.expYear} onChange={e => setCreditForm(f => ({ ...f, expYear: e.target.value }))} maxLength={2} required />
+                    <input type="text" placeholder={t('year')} value={creditForm.expYear} onChange={e => setCreditForm(f => ({ ...f, expYear: e.target.value }))} maxLength={2} required />
                     {creditErrors.expYear && <div style={{color:'red'}}>{creditErrors.expYear}</div>}
                     <input type="text" placeholder="CVC" value={creditForm.cvc} onChange={e => setCreditForm(f => ({ ...f, cvc: e.target.value }))} maxLength={4} required />
                     {creditErrors.cvc && <div style={{color:'red'}}>{creditErrors.cvc}</div>}
-                    <input type="text" placeholder="שם בעל הכרטיס" value={creditForm.holderName} onChange={e => setCreditForm(f => ({ ...f, holderName: e.target.value }))} required />
+                    <input type="text" placeholder={t('holderName')} value={creditForm.holderName} onChange={e => setCreditForm(f => ({ ...f, holderName: e.target.value }))} required />
                     {creditErrors.holderName && <div style={{color:'red'}}>{creditErrors.holderName}</div>}
                     <div style={{ marginTop: 12 }}>
-                      <button type="button" onClick={() => setShowCreditModal(false)} disabled={creditLoading}>ביטול</button>
-                      <button type="submit" disabled={creditLoading} style={{ marginRight: 8 }}>שמור</button>
+                      <button type="button" onClick={() => setShowCreditModal(false)} disabled={creditLoading}>{t('cancel')}</button>
+                      <button type="submit" disabled={creditLoading} style={{ marginRight: 8 }}>{t('save')}</button>
                     </div>
                   </form>
                 </div>
@@ -156,17 +157,17 @@ export default function PersonalArea() {
         )}
         {tab === 'history' && (
           <div>
-            <h3>היסטוריית חניות</h3>
-            {history.length === 0 ? <p>לא נמצאו חניות</p> : (
+            <h3>{t('parkingHistory')}</h3>
+            {history.length === 0 ? <p>{t('noParkingsFound')}</p> : (
               <table>
                 <thead>
                   <tr>
-                    <th>תאריך התחלה</th>
-                    <th>תאריך סיום</th>
-                    <th>מיקום</th>
-                    <th>רכב</th>
-                    <th>מחיר</th>
-                    <th>פעולות</th>
+                    <th>{t('startDate')}</th>
+                    <th>{t('endDate')}</th>
+                    <th>{t('location')}</th>
+                    <th>{t('car')}</th>
+                    <th>{t('price')}</th>
+                    <th>{t('actions')}</th>
                   </tr>
                 </thead>
                 <tbody>

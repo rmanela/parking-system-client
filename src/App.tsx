@@ -1,4 +1,6 @@
 import { useEffect } from 'react';
+import './i18n';
+import { useTranslation } from 'react-i18next';
 import { getAuth } from 'firebase/auth';
 import React from 'react';
 import './App.css';
@@ -13,6 +15,7 @@ import { useState } from 'react';
 function AppContent() {
   const { currentUser, signOut } = useAuth();
   const [page, setPage] = useState<'user' | 'personal'>('user');
+  const { t, i18n } = useTranslation();
 
   if (!currentUser) {
     return <Login />;
@@ -29,9 +32,9 @@ function AppContent() {
         alignItems: 'center'
       }}>
         <div>
-          <strong style={{ fontSize: '18px' }}>🅿️ מערכת חניה חכמה</strong>
+          <strong style={{ fontSize: '18px' }}>🅿️ {t('appTitle')}</strong>
           <div style={{ fontSize: '14px', opacity: 0.9 }}>
-            שלום, {currentUser.displayName || currentUser.email}!
+            {t('hello')}, {currentUser.displayName || currentUser.email}!
           </div>
         </div>
         <button 
@@ -46,13 +49,24 @@ function AppContent() {
               fontWeight: '600'
             }}
           >
-            התנתק
+            {t('logout')}
           </button>
       </div>
       <nav style={{ display: 'flex', justifyContent: 'center', gap: 16, margin: 24 }}>
-        <button onClick={() => setPage('user')} style={{ fontWeight: page==='user' ? 'bold' : undefined }}>ניהול חניה</button>
-        <button onClick={() => setPage('personal')} style={{ fontWeight: page==='personal' ? 'bold' : undefined }}>אזור אישי</button>
+        <button onClick={() => setPage('user')} style={{ fontWeight: page==='user' ? 'bold' : undefined }}>{t('parkingManagement')}</button>
+        <button onClick={() => setPage('personal')} style={{ fontWeight: page==='personal' ? 'bold' : undefined }}>{t('personalArea')}</button>
       </nav>
+      {/* דוגמה לבחירת שפה */}
+      <div style={{ textAlign: 'center', marginBottom: 16 }}>
+        <select value={i18n.language} onChange={e => i18n.changeLanguage(e.target.value)}>
+          <option value="en-US">English (US)</option>
+          <option value="en-GB">English (UK)</option>
+          <option value="es">Español</option>
+          <option value="fr">Français</option>
+          <option value="he">עברית</option>
+          <option value="ru">Русский</option>
+        </select>
+      </div>
       {page === 'user' ? <UserArea /> : <PersonalArea />}
     </div>
   );
